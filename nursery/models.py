@@ -81,7 +81,6 @@ class Workshop(models.Model):
         return self.seats_left() == 0
     # Each is a method on Workshop.
     def clean(self):
-        super().clean()
         if self.seats is not None and self.seats_taken is not None:
             if self.seats < self.seats_taken:
                 raise ValidationError({'seats':'Total seats cannot be less than the seats taken.'})
