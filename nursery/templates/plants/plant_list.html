@@ -8,23 +8,22 @@
     {% for plant in plants %}
       <h3><a href="{% url 'nursery:plant_detail' id=plant.id %}">{{ plant.name }}</a></h3>
       <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
-      <p>${{ plant.price }} per person</p>
+       <ul>
+      <p>${{ plant.price }}</p>
       <p>Light Level: {{ plant.light }}</p>
 
-      {% if plant.pet_safe == False %}
-        <p>Not safe for pets</p>
-      {% else %}
+      {% if plant.pet_safe %}
         <p>Safe for pets</p>
+      {% else %}
+        <p>Not safe for pets</p>
       {% endif %}
-
-      {% if plant.stock < 5 %}
-        {% if plant.stock == 0 %}
-          <p>Out of Stock</p>
-        {% else%}
-          <p>Only {{plant.stock}} left</p>
-        {% endif %}
+      {% if plant.out_of_stock %}
+        <p>Out of Stock</p>
       {% endif %}
-
+      {% if plant.low_on_stock%}
+        <p>Only {{plant.stock}} left</p>
+      {% endif %}
+      </ul>
     {% endfor %}
     </section>
 {% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <section class="workshop">
+      <h2>{{ workshop.title }}</h2>
+        <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
+      <section>
+        <p>{{ workshop.held_on }}</p>
+        <p>Level: {{ workshop.level }}</p>
+        {% if workshop.fee == 0 %}
+            <p>Free</p>
+        {% else %}
+            <p>${{workshop.fee}}</p>
+        {% endif %}
+        {% if workshop.full %}
+            <p>Full</p>
+        {% else %}
+            <p>{{workshop.seats_left}} out of {{workshop.seats}} spots left!</p>
+        {% endif %}
+        <a href="{% url 'nursery:workshop_list' %}">Workshops</a>
+      </section>
+    </section>
+{% endblock %}
