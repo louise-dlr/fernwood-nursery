@@ -3,25 +3,42 @@
 
 {% block content %}
 
-<h1>There are {{ workshops.count }} workshops</h1>
-    <section class="workshop">
-    {% for workshop in workshops %}
-      <h3><a href="{% url 'nursery:workshop_detail' id=workshop.id %}">{{ workshop.title }}</a></h3>
-      <ul>
-      <p>{{ workshop.held_on }}</p>
-      <p>Level: {{ workshop.level }}</p>
-      {% if workshop.fee == 0 %}
-        <p>Free</p>
-      {% else %}
-        <p>${{workshop.fee}}</p>
-      {% endif %}
-      {% if workshop.full %}
-        <p>Full</p>
-      {% else %}
-        <p>{{workshop.seats_left}}</p>
-      {% endif %}
-      </ul>
+<select id="level-filter">
+    <option value="">All levels</option>
+    <option value="beginner">Beginner</option>
+    <option value="intermediate">Intermediate</option>
+    <option value="advanced">Advanced</option>
+</select>
 
+<label>
+    <input type="checkbox" id="seats-left-only">
+    Only workshops with seats left
+</label>
+
+<button type="button" id="clear-filters">Clear filters</button>
+<p id="count"></p>
+
+<h1>There are {{ workshops.count }} workshops</h1>
+    <section class="workshop" >
+    {% for workshop in workshops %}
+      <article class="workshop" data-has-seats="{% if not workshop.full %}true{% else %}false{% endif %}">
+        <h3><a href="{% url 'nursery:workshop_detail' id=workshop.id %}">{{ workshop.title }}</a></h3>
+        <ul>
+        <p>{{ workshop.held_on }}</p>
+        <p>Level: <span class="level">{{ workshop.level }}</span></p>
+        {% if workshop.fee == 0 %}
+            <p>Free</p>
+        {% else %}
+            <p>${{workshop.fee}}</p>
+        {% endif %}
+        {% if workshop.full %}
+            <p>Full</p>
+        {% else %}
+            <p>{{workshop.seats_left}}</p>
+        {% endif %}
+        </ul>
+      </article>
     {% endfor %}
     </section>
+    <script src="{%static 'javascript/workshop.js' %}"></script>
 {% endblock %}

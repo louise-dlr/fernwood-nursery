@@ -2,28 +2,36 @@
 {% load static %}
 
 {% block content %}
+<input type="text" id="plant-search" placeholder="Search plants...">
+<p id="count"></p>
+<div id="all-plants">
+    <h1>There are {{ plants.count }} plants</h1>
 
-<h1>There are {{ plants.count }} plants</h1>
-    <section class="plant">
-    {% for plant in plants %}
-      <h3><a href="{% url 'nursery:plant_detail' id=plant.id %}">{{ plant.name }}</a></h3>
-      <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
-       <ul>
-      <p>${{ plant.price }}</p>
-      <p>Light Level: {{ plant.light }}</p>
+        <section class="plants">
+        {% for plant in plants %}
+        <article class="plant">
+        <h3><a href="{% url 'nursery:plant_detail' id=plant.id %}">{{ plant.name }}</a></h3>
+        <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
+        <ul>
+        <p>${{ plant.price }}</p>
+        <p>Light Level:<span class="light">{{ plant.light }}</span></p>
 
-      {% if plant.pet_safe %}
-        <p>Safe for pets</p>
-      {% else %}
-        <p>Not safe for pets</p>
-      {% endif %}
-      {% if plant.out_of_stock %}
-        <p>Out of Stock</p>
-      {% endif %}
-      {% if plant.low_on_stock%}
-        <p>Only {{plant.stock}} left</p>
-      {% endif %}
-      </ul>
-    {% endfor %}
-    </section>
+        {% if plant.pet_safe %}
+            <p>Safe for pets</p>
+        {% else %}
+            <p>Not safe for pets</p>
+        {% endif %}
+        {% if plant.out_of_stock %}
+            <p>Out of Stock</p>
+        {% endif %}
+        {% if plant.low_on_stock%}
+            <p>Only {{plant.stock}} left</p>
+        {% endif %}
+        </ul>
+        <span class="description" style="display: none;">{{ plant.description }}</span>
+        </article>
+        {% endfor %}
+        </section>
+</div>
+<script src="{%static 'javascript/plant.js' %}"></script>
 {% endblock %}
