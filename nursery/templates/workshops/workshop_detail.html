@@ -7,7 +7,7 @@
       <h2>{{ workshop.title }}</h2>
         <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
       <section>
-        <p>{{ workshop.held_on }}</p>
+        <p>{{ workshop.held_on|date:"l, F j" }}</p>
         <p>Level: {{ workshop.level }}</p>
         {% if workshop.fee == 0 %}
             <p>Free</p>

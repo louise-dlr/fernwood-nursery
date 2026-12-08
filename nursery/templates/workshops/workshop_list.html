@@ -19,12 +19,12 @@
 <p id="count"></p>
 
 <h1>There are {{ workshops.count }} workshops</h1>
-    <section class="workshop" >
+    <section class="workshops" >
     {% for workshop in workshops %}
-      <article class="workshop" data-has-seats="{% if not workshop.full %}true{% else %}false{% endif %}">
+      <article class="workshop" data-open-seats="{% if not workshop.full %}true{% else %}false{% endif %}">
         <h3><a href="{% url 'nursery:workshop_detail' id=workshop.id %}">{{ workshop.title }}</a></h3>
         <ul>
-        <p>{{ workshop.held_on }}</p>
+        <p>{{ workshop.held_on|date:"l, F j" }}</p>
         <p>Level: <span class="level">{{ workshop.level }}</span></p>
         {% if workshop.fee == 0 %}
             <p>Free</p>
@@ -34,7 +34,7 @@
         {% if workshop.full %}
             <p>Full</p>
         {% else %}
-            <p>{{workshop.seats_left}}</p>
+            <p>{{workshop.seats_left}} seats left</p>
         {% endif %}
         </ul>
       </article>
