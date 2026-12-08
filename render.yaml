@@ -1,0 +1,24 @@
+databases:
+- name: fernwood-nursery-db
+  plan: free
+  region: ohio
+
+services:
+- type: web
+  name: fernwood-nursery
+  runtime: python
+  plan: free
+  region: ohio
+  buildCommand: "./render-build.sh"
+  startCommand: "gunicorn fernwood.asgi:application -k uvicorn.workers.UvicornWorker --access-logfile -"
+  envVars:
+    - key: DATABASE_URL
+      fromDatabase:
+        name: fernwood-nursery-db
+        property: connectionString
+    - key: SECRET_KEY
+      generateValue: true
+    - key: DJANGO_DEBUG
+      value: "False"
+    - key: WEB_CONCURRENCY
+      value: 2
