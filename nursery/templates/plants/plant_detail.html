@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <section class="plant">
+      <h1>{{ plant.name }}</h1>
+      <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
+      <p>${{ plant.price }} per person</p>
+      <p>Light Level: {{ plant.light }}</p>
+
+      {% if plant.pet_safe == False %}
+        <p>Not safe for pets</p>
+      {% else %}
+        <p>Safe for pets</p>
+      {% endif %}
+
+      {% if plant.stock < 5 %}
+        {% if plant.stock == 0 %}
+          <p>Out of Stock</p>
+        {% else%}
+          <p>Only {{plant.stock}} left</p>
+        {% endif %}
+      {% else %}
+        <p>{{plant.stock}} in stock</p>
+      {% endif %}
+      <p>{{plant.description}}</p>
+    </section>
+{% endblock %}

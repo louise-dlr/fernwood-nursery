@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section id="intro">
+    <h1>Welcome!</h1>
+    <p>Come explore. Learn more about our plants and workshops!</p>
+    <a href="{% url 'nursery:plant_list' %}">Plants</a>
+    <a href="{% url 'nursery:workshop_list' %}">Workshops</a>
+</section>
+{% endblock %}

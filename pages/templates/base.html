@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Final Project</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="brand">
+        <img src= "{% static 'images/logo.jpg' %}", alt="Site Logo">
+        <h3>Fernwood Nursery</h3>
+      </div>
+      <nav class="nav-links">
+        <a href="{% url 'pages:home' %}">Home</a>
+        <a href="{% url 'nursery:plant_list' %}">Plants</a>
+        <a href="{% url 'nursery:workshop_list' %}">Workshops</a>
+      </nav>
+    </header>
+    <main class="container"> 
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <p>M-F - 8:00 am to 7:00 pm</p>
+      <p> 12345 Cat Alley, Cat, United States of Cats. Final. All rights Reserved.</p>
+    </footer>
+  </body>

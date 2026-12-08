@@ -1,0 +1,33 @@
+*{
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    margin: 15px;
+ }
+.brand img{
+    max-width: 20%;
+    height:auto;
+}
+.navbar {
+    background-color:rgb(249, 197, 204);
+
+}
+.brand {
+    background-color:rgb(249, 197, 204);
+}
+header .nav-links {
+    margin:0px;
+    background-color:rgb(255, 179, 190);
+}
+.container {
+    background-color:rgb(255, 228, 232);
+}
+.footer {
+    background-color:rgb(249, 197, 204);
+}
+.plant img{
+    max-width: 50%;
+    height:auto;
+}
+body {
+    background-color:rgb(253, 243, 244);
+}
