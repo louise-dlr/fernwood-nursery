@@ -23,7 +23,6 @@ class Plant(models.Model):
     pet_safe = models.BooleanField(default=False)
     #description | text | present, at most 500 characters
     description = models.TextField(validators=[MaxLengthValidator(500)])
-    image = models.CharField(max_length=100, blank=True,null=True)
     #P1: every column above is required, and the app 
     # refuses to save a plant that breaks any rule in its row
     #P2: a plant can say whether it is out of stock 

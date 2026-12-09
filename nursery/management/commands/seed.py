@@ -30,28 +30,27 @@ class Command(BaseCommand):
         plants = [
             #out of stock
             {'name':'rose','light':'full sun','price':5,'stock':0,'pet_safe':False,
-             'description':'Comes in a variety of colors such as black, white, red, blue,o range, yellow, or pink', 
-             'image':'rose.jpg'},
+             'description':'Comes in a variety of colors such as black, white, red, blue,o range, yellow, or pink'},
             {'name':'black fern','light':'part sun','price':1,'stock':1,'pet_safe':True,
-             'description':'Only comes in one color: black. duhh', 'image':'blackfern.jpg'},
+             'description':'Only comes in one color: black. duhh'},
             {'name':'boxwood','light':'full sun','price':9,'stock':4,'pet_safe':False,
-             'description':'Helpful to accent flowers in a garden', 'image':'boxwood.jpg'},
+             'description':'Helpful to accent flowers in a garden'},
             {'name':'hydrangea','light':'part sun','price':13,'stock':50,'pet_safe':True,
-             'description':'Comes in pink or white. ', 'image':'hydrangea.jpg'},
+             'description':'Comes in pink or white. '},
             {'name':'daffodil','light':'shade','price':5,'stock':70,'pet_safe':False,
-             'description':'Simple accent flowers for garden.', 'image':'daffodil.jpg'},
+             'description':'Simple accent flowers for garden.'},
             {'name':'lavender','light':'full sun','price':3,'stock':500,'pet_safe':True,
-             'description':'Simple and can help make garden smell good.', 'image':'lavender.jpg'},
+             'description':'Simple and can help make garden smell good.'},
             {'name':'sunflower','light':'shade','price':500,'stock':123,'pet_safe':False,
-             'description':'Special flower that faces a specific direction. Only comes in yellow.', 'image':'sunflower.jpg'},
+             'description':'Special flower that faces a specific direction. Only comes in yellow.'},
             {'name':'pansies','light':'part sun','price':10,'stock':999,'pet_safe':True,
-             'description':'Simple accent for the garden.', 'image':'pansies.jpg'},
+             'description':'Simple accent for the garden.'},
             #out of stock
             {'name':'fern','light':'shade','price':7,'stock':0,'pet_safe':False,
-             'description':'Helpful to accent flowers in a garden. Not black.', 'image':'fern.jpg'},
+             'description':'Helpful to accent flowers in a garden. Not black.'},
             {'name':'ivy','light':'full sun','price':15,'stock':67,'pet_safe':True,
-             'description':'No the poisonous ones.', 'image':'ivy.jpg'},
-            ]
+             'description':'No the poisonous ones.'}
+        ]
         workshops = [
             #free & full
             {'title':'How to Talk to Your Plants','held_on':date(2026,12,7),'level':'beginner','fee':0,'seats':30,'seats_taken':30,
