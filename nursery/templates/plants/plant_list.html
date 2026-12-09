@@ -11,7 +11,6 @@
         {% for plant in plants %}
         <article class="plant">
         <h3><a href="{% url 'nursery:plant_detail' id=plant.id %}">{{ plant.name }}</a></h3>
-        <!-- <img src="{% static plant.image %}", alt="{{ plant.name }} Logo"> -->
         <ul>
         <p>${{ plant.price }}</p>
         <p>Light Level:<span class="light">{{ plant.light }}</span></p>
@@ -33,5 +32,5 @@
         {% endfor %}
         </section>
 </div>
-<script src="{%static 'javascript/plant.js' %}"></script>
+<script src="{% static 'javascript/plant.js' %}"></script>
 {% endblock %}
